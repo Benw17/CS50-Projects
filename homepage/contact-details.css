@@ -1,0 +1,39 @@
+main {
+    background-color: grey;
+    min-height: 100vh;
+}
+.header-container {
+    font-family: sans-serif;
+    color: white;
+    background-color: #28282B;
+    padding: 4px;
+    border-bottom: 2px solid white;
+}
+#welcome {
+    text-align: center;
+    text-decoration: none;
+    color: white;
+}
+
+.header-button {
+    color: white;
+    font-size: 20px;
+    padding: 8px 25px;
+    background-color: none;
+    text-decoration: none;
+}
+
+.header-button:hover {
+    color: grey;
+}
+
+.index-footer {
+    background-color: #28282B;
+    color: white;
+    padding: 10px;
+    text-align: center;
+}
+
+.contact-information-table {
+    font-size: 30px;
+}

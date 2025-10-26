@@ -1,0 +1,25 @@
+{% extends "encyclopedia/layout.html" %}
+
+{% block title %}
+ Create Your Page
+{% endblock %}
+
+{% block body %}
+
+    {% if message %}
+
+        <h2>{{ message }}</h2>
+
+    {% endif %}
+
+    <form action="/create/" method="post">
+        {% csrf_token %}
+        <label>Input your title.</label>
+        <input required name="title" type="text"><h1></h1>
+        <div>
+           <textarea style="height:500px" required type="text" name="description"></textarea>
+           <input type="submit" value="Save">
+        </div>
+
+    </form>
+{% endblock %}

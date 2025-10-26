@@ -1,0 +1,81 @@
+{% extends "network/layout.html" %}
+
+    {% block body %}
+
+        <h1 class="text-center">Following</h1>
+
+            {% csrf_token %}
+
+    {% for post in page_obj %}
+
+        <div class="container mt-2" style="border:1px black solid;">
+            <a href="{% url 'profile' post.user  %}" style="cursor:pointer;">{{ post.user }}</a>
+
+            {% if user == post.user %}
+
+                <button class="btn btn-primary float-right p-1 mt-1">Edit</button>
+
+            {% endif %}
+
+            <p style="font-size:0.8rem;">{{ post.time }}</p>
+            <div class="p-2 mx-auto w-50" style="border:1px black solid;background-color:lightgrey;min-height:100px;">
+                <p>{{ post.content }}</p>
+            </div>
+            <div class="d-flex mb-1">
+                
+                {% if request.user.is_authenticated %}
+
+                    {% if post.is_liked %}
+
+                        <button class="like-button mb-1" style="border-radius:25%;color:red;" value="{{ post.id }}">&hearts;</button>
+
+                    {% else %}
+
+                        <button class="like-button mb-1" style="border-radius:25%;" value="{{ post.id }}">&hearts;</button>
+
+                    {% endif %}
+
+                {% endif %}
+
+                {% if post.likes == 1 %}
+
+                    <h6 id="likes" class="mt-1 ml-1">{{ post.likes }}</h6>
+
+                {% else %}
+
+                    <h6 id="likes" class="mt-1 ml-1">{{post.likes}}</h6>
+
+                {% endif %}
+
+            </div>
+        </div>
+
+    {% endfor %}
+
+    <div class="pagination position-flex justify-content-center ">
+        <span class="step-links">
+
+            {% if page_obj.has_previous %}
+
+                <a href="?page=1">&laquo; first</a>
+                <a href="?page={{ page_obj.previous_page_number }}">previous</a>
+
+            {% endif %}
+
+            <span class="current">
+
+                Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}.
+
+            </span>
+
+            {% if page_obj.has_next %}
+
+                <a href="?page={{ page_obj.next_page_number }}">next</a>
+                <a href="?page={{ page_obj.paginator.num_pages }}">last &raquo;</a>
+
+            {% endif %}
+
+        </span>
+    </div>
+
+    {% endblock %}

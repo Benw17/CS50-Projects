@@ -1,0 +1,13 @@
+textarea {
+    resize: none;
+}
+
+#form-new-post {
+    height: 500px;
+    justify-content: center;
+}
+
+#form-new-post input {
+    display: flex;
+    margin: auto;
+}

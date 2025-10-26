@@ -1,0 +1,43 @@
+{% extends 'auctions/layout.html' %}
+
+{% block body %}
+
+    <form action="" method="post" class="row">
+        
+        {% csrf_token %}
+
+        <div class="container column">
+            <div class="form-floating mb-3">
+                <input name="title" type="text" id="floating-input" class="form-control" placeholder="Auction Title" required>
+                <label for="floating-input"></label>
+            </div>
+            <div class="form-floating mb-3">
+                <input name="url" type="url" id="floating-url" class="form-control" placeholder="URL for photo">
+                <label for="floating-url"></label>
+            </div>
+            <div class="form">
+                <input name="description" type="textfield" id="floating-description" class="form-control" placeholder="Description" required>
+                <label for="floating-description"></label>
+            </div>
+            <div class="form">
+                <input name="starting_price" type="number" id="floating-price" class="form-control" placeholder="Starting Price" required>
+                <label for="floating-price"></label>
+            </div>
+            <div class="mb-3">
+                <select name="category" id="select-category" class="form-select form-select-sm" aria-label="Small select label" required>
+                    <option disabled selected>Select a category</option>
+
+                    {% for item, items in categories %}
+
+                        <option value="{{ item }}"> {{ item }}</option>
+
+                    {% endfor %}
+
+                </select>
+                <label for="select-category" value="Select a category"></label>
+            </div>
+            <input class="btn btn-primary" type="submit" value="List Item">
+        </div>
+    </form>
+
+{% endblock %}

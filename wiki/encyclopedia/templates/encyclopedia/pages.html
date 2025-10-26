@@ -1,0 +1,17 @@
+{% extends 'encyclopedia/layout.html' %}
+
+{% block title %}
+    {{ title }}
+{% endblock %}
+
+{% block body %}
+
+<div id="pages">
+    {{ get_wiki | safe }}
+    <form action="/wiki/{{title}}/edit">
+        <input type="submit" method="GET" value="Edit Page">
+    </form>
+
+</div>
+
+{% endblock %}

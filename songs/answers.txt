@@ -1,0 +1,11 @@
+I would characterise the listeners audio preferences as the aura 'Orange'. They desribe the aura type 'Orange' as needing "high-energy and confidence boosting sounds".
+The outlier I see is the listener cares for songs with higher 'danceability' ratings.
+
+Obviously without a more in-depth understanding of what gives the colours there meaning with regards to the musical data. We can't emulate the correct outcomes or create an
+accurate formula to do so. I think if we were to try make a formula we would need to get the statistical averages, the min, max and mean of every song on spotify and then
+compare each persons top 100 statistics to the statistical average to determine if people like specific aspects of music and in theory we could assign personality types
+on the basic assumption that fast music = fast person ect.
+
+SELECT MIN(danceability), MIN(energy), MIN(loudness), MIN(speechiness), MIN(valence), MIN(tempo) FROM songs;
+SELECT AVG(danceability), AVG(energy), AVG(loudness), AVG(speechiness), AVG(valence), AVG(tempo) FROM songs;
+SELECT MAX(danceability), MAX(energy), MAX(loudness), MAX(speechiness), MAX(valence), MAX(tempo) FROM songs;

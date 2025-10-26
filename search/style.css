@@ -1,0 +1,74 @@
+body {
+    background-color: #141414;
+    font-family: "Trebuchet MS", sans-serif;
+}
+
+.additional-links {
+    text-align: right;
+}
+
+.underline-links:hover {
+    text-decoration: underline !important;
+    color: white;
+}
+
+.additional-links a {
+    padding: 7px;
+    text-decoration: none;
+    color: white;
+    font-size: 1rem;
+}
+
+.google-search-bar {
+    text-align: center;
+    padding-top: 2vh;
+}
+
+.google-search-bar input {
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+div .submit-search {
+    height: 2vw;
+    width: 7.5;
+    background-color: #ADD8E6;
+    color: white;
+    font-weight: 200;
+}
+
+div form .search-bar {
+    width: 20vw;
+    height: 2vw;
+}
+
+.submit-search:hover {
+    background-color: #B5C7EB;
+    color: white;
+    cursor: pointer;
+}
+
+.search-bar {
+    background-color: light-dark(rgb(118, 118, 118), rgb(133, 133, 133));
+    border: none;
+    outline: none;
+    box-shadow: none;
+}
+
+h6 {
+    width: 215px;
+    font-size: 1rem;
+}
+
+h2 {
+    color: white;
+    font-size: 6rem;
+}
+
+.space {
+    padding: 20px;
+}
+
+form div {
+    text-align: left;
+}

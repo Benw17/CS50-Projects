@@ -1,0 +1,53 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Portfolio
+{% endblock %}
+
+{% block main %}
+
+    <table>
+        <tr>
+            <th>Symbol</th>
+            <th>Share Price</th>
+            <th># of Shares</th>
+            <th>TOTAL</th>
+        </tr>
+
+    {% if portfolio %}
+        {% for row in portfolio %}
+
+            <tr>
+                <td>{{ row.symbol }}</td>
+                <td>{{ symbolValue[row.symbol] }}</td>
+                <td>{{ row.shares }}</td>
+                <td>{{ "{:,.2f}".format(sharesValue[row.symbol]) }}</td>
+            </tr>
+        {% endfor %}
+
+    {% else %}
+
+        <tr>
+            <td>N/A</td>
+            <td>N/A</td>
+            <td>N/A</td>
+            <td>N/A</td>
+        </tr>
+
+    {% endif %}
+            <tr>
+                <td id="hide"></td>
+                <td id="hide"></td>
+                <td><b>CASH</b></td>
+                <td>{{ "{:,.2f}".format(cash[0]["cash"]) }}</td>
+            </tr>
+
+            <tr>
+                <td id="hide"></td>
+                <td id="hide"></td>
+                <td><b>PORTFOLIO VALUE</b></td>
+                <td>{{ "{:,.2f}".format(portfolioValue) }}</td>
+            </tr>
+    </table>
+
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends "layout.html" %}
+
+    {% block title %}
+        History
+    {% endblock %}
+
+    {% block main %}
+
+        <table>
+            <tr>
+                <th>Symbol</th>
+                <th>Price at Time</th>
+                <th>Number of Shares</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Action</th>
+            </tr>
+
+            {% if query_history %}
+
+                {% for row in query_history %}
+
+                    <tr>
+                        <td>{{ row.symbol }}</td>
+                        <td>{{ "{:,.2f}".format(row.price) }}</td>
+                        <td>{{ row.shares }}</td>
+                        <td>{{ row.date }} </td>
+                        <td>{{ row.time }}</td>
+                        <td>{{ row.action }}</td>
+                    </tr>
+
+                {% endfor %}
+
+            {% else %}
+
+                <tr>
+                    <td>N/A</td>
+                    <td>N/A</td>
+                    <td>N/A</td>
+                    <td>N/A</td>
+                    <td>N/A</td>
+                    <td>N/A</td>
+                </tr>
+
+            {% endif %}
+
+        </table>
+
+    {% endblock %}

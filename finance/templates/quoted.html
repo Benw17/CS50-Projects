@@ -1,0 +1,24 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Quoted
+{% endblock %}
+
+{% block main %}
+
+    <table text-align="center" cell-spacing="10px">
+        <tr>
+            <td><b>Company Name :</b></td>
+            <td>{{ tickerdata.name }}</td>
+        </tr>
+        <tr>
+            <td><b>Share Price :</b></td>
+            <td>{{ "{:,.2f}".format(tickerdata.price) }}</td>
+        </tr>
+        <tr>
+            <td><b>Symbol :</b></td>
+            <td>{{ tickerdata.symbol }}</td>
+        </tr>
+    </table>
+
+{% endblock %}

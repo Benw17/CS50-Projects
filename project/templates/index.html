@@ -1,0 +1,87 @@
+{% extends 'layout.html' %}
+
+{% block body %}
+
+    <div class="merge position-relative">
+        <img src="{{ url_for('static', filename='rocks.jpeg') }}" alt="TODO" class="img-fluid rocks-img">
+        <div id="divider-text" class="divider-overlay">
+        </div>
+        <ul class="fst-italic">
+            <li id="list-header">Specialised Support with:</li>
+            <li>ADHD</li>
+            <li>Anxiety</li>
+            <li>Autism</li>
+            <li>Childhoom Trauma</li>
+            <li>Depression</li>
+            <li>Learning Disabilitys</li>
+            <li>Managing Addictions</li>
+        </ul>
+    </div>
+    <div class="container-fluid text-center p-4">
+        <img src="{{ url_for('static', filename='temp-logo.jpeg') }}" alt="TODO" class="small-logo img-fluid">
+    </div>
+    <div class="picture-one-container container p-5 py-4">
+        <div class="row">
+            <div class="col-12 col-md-8">
+                <div class="text-center">
+                    <p class="fs-5 p-3 lh-lg">Every day, people around the world are silently struggling—whether it’s with their mental health, financial hardship, physical illness, or just the weight of life’s challenges.</p>
+                    <p class="fs-6 p-3 fst-italic lh-lg text-muted">Too often, pride, fear, or lack of resources keep them from reaching out. And too often, society doesn’t make it easy to ask for or receive support.</p>
+                </div>
+                <div class="text-center">
+                    <p class="fs-5 p-3 lh-lg">But help should never be a luxury. It should be a guarantee. Whether someone is facing homelessness, battling depression, or trying to rebuild after a setback, they deserve compassion—not judgment. Support—not silence.</p>
+                    <p class="fs-6 p-3 fst-italic lh-lg text-muted">We are stronger as a community when we lift each other up. Let’s stop looking the other way. Let’s listen more, act more, and care more. Because every person matters, and no one should be left to struggle alone.</p>
+                </div>
+            </div>
+            <div class="gallery col-12 col-md-4">
+                <img src="{{ url_for('static', filename='man-woman-hugging.jpeg') }}" alt="TODO" class="picture-rotate img-fluid mx-auto">
+            </div>
+        </div>
+    </div>
+    <img src="{{ url_for('static', filename='book-now.jpeg') }}" alt="TODO" class="img-fluid circle-image w-100">
+    <div class="sea-changes-info container-fluid justify-content-center">
+        <div class="text-center p-5">
+            <h1>Hugh Jackman</h1>
+            <img src="{{ url_for('static', filename='prof-man.jpg') }}" alt="Image of Psychologist" class="img-fluid p-5" style="height:75vh;border-radius:25%;">
+        </div>
+    </div>
+    <div>
+        <h3 class="d-flex justify-content-center" style="font-family:DeliusUnicase">Accomplishments</h3>
+        <ul class="acc-list p-5" style="list-style:none;">
+            <li class="fs-6 text-muted" style="background-color:lightgrey">Licensed Clinical Psychologist in [State/Province], with over [X] years of experience.</li>
+            <li class="fs-6">Successfully treated over [X] clients with anxiety, depression, and trauma-related disorders.</li>
+            <li class="fs-6 text-muted" style="background-color:lightgrey">Published research in peer-reviewed journals such as Journal of Clinical Psychology and Psychological Science.</li>
+            <li class="fs-6">Developed and led evidence-based therapy programs, including CBT and DBT groups.</li>
+            <li class="fs-6 text-muted" style="background-color:lightgrey">Featured speaker at national psychology conferences, including APA and [Other Conference].</li>
+            <li class="fs-6">Certified in trauma-focused cognitive behavioral therapy (TF-CBT) and EMDR.</li>
+            <li class="fs-6 text-muted" style="background-color:lightgrey">Supervised and mentored graduate students and early-career psychologists.</li>
+            <li class="fs-6">Collaborated with hospitals and schools to implement mental health initiatives.</li>
+            <li class="fs-6 text-muted" style="background-color:lightgrey">Regular contributor to mental health columns in local newspapers and online platforms.</li>
+            <li class="fs-6">Recognized with the [Award Name] for excellence in psychological practice/research.</li>
+            <li class="fs-6 text-muted" style="background-color:lightgrey">Participated in multidisciplinary teams for patient care in clinical and hospital settings.</li>
+            <li class="fs-6">Led workshops and seminars on mindfulness, stress reduction, and resilience training.</li>
+            <li class="fs-6 text-muted" style="background-color:lightgrey">Consultant for corporate wellness programs and organizational psychology projects.</li>
+            <li class="fs-6">Conducted over [X] psychological assessments for clinical, educational, and legal purposes.</li>
+            <li class="fs-6 text-muted" style="background-color:lightgrey">Member of professional organizations including the American Psychological Association (APA) and [Local/National Association].</li>
+        </ul>
+    </div>
+
+    <div class="container-fluid p-5">
+        <h1 class="p-5 text-center" style="font-family:DeliusUnicase">Frequently Asked Questions</h1>
+            <h4 class="p-5 text-center">What should I expect in a session?</h4>
+            <p class="text-center">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+                Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+                Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+            <h4 class="p-5 text-center">Do you offer Bulk Billing?</h4>
+            <p class="text-center">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+                Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+                Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+            <h4 class="p-5 text-center">Are our sessions confidential?</h4>
+            <p class="text-center">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+                Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+                Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+    </div>
+
+{% endblock %}

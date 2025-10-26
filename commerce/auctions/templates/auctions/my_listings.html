@@ -1,0 +1,49 @@
+{% extends 'auctions/layout.html' %}
+
+{% block body %}
+    <div class="row mx-auto">
+
+        {% for listing in user_listings %}
+            <div class="card justify-content-center" style="height:22rem;width:16rem;">
+
+                <img src="{{ listing.image_url }}" class="card-img-top" alt="No Photo" height="100" width="100">
+                <h4 style="text-align:center">{{ listing.title }}</h5>
+
+                {% if listing.active == 0 %}
+
+                    <strong style="text-align:center">Auction Closed!</strong>
+
+                    {% if listing.winner != user %}
+
+                        <h6 style="text-align:center">{{ listing.winner }}</h6>
+
+                    {% endif %}
+
+                {% else %}
+
+                    <strong style="text-align:center">Auction Live!</strong>
+
+                {% endif %}
+
+                <h6 style="text-align:center">Category : {{ listing.category }}</h6>
+                <h6 style="text-align:center">Starting Price : ${{ listing.starting_price }}</h5>
+
+                {% if listing.starting_price == listing.current_price %}
+
+                    <h6 style="text-align:center">Current Bid : None </h6>
+
+                {% else %}
+
+                    <h6 style="text-align:center">Current Bid : ${{ listing.current_price }}</h6>
+
+                {% endif %}
+
+                <h6 style="text-align:center">Description :</h6>
+                <p style="text-align:center">{{ listing.description }}</p>
+                <a href="{{ listing.listing }}" class="btn btn-primary m-auto w-50">View Page</a>
+            </div>
+
+        {% endfor %}
+
+    </div>
+{% endblock %}

@@ -1,0 +1,14 @@
+sort1 uses: Bubble Sort
+
+How do you know?: Bubble is the only alorgithm here that once run through a sorted list can conclude it's sorted if it hasn't made any changes. Therefor the time for it to sort a sorted list is
+much faster than to sort the other lists.
+
+sort2 uses: Merge Sort
+
+How do you know?: sort 2 run time to sort through a 50,000 list is only about 3-4 times slower than the 5,000 list. Where as sort3 takes about 10 time the amount of time.
+
+sort3 uses: Selection Sort
+
+How do you know?: Both selection sort and merge sort must complete there process to be sure the list is complete. But you can tell this is selection sort as sort3 uses much more time to complete
+the 50,000 number lists and as Selection Sort takes n(^2) while Merge Sort is (log(log n)). sort2 takes 0m0.032s (50000random.txt) and sort3 takes 0m3.490s (50000random.txt). So with this
+information we know that Selection sort will take much longer than Merge sort as we could see in the tests.

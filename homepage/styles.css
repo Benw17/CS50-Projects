@@ -1,0 +1,55 @@
+main {
+    background: grey;
+    min-height: 100vh;
+}
+
+.header-container {
+    font-family: sans-serif;
+    color: white;
+    background-color: #28282B;
+    padding: 4px;
+    border-bottom: 2px solid white;
+}
+
+#welcome {
+    text-align: center;
+    text-decoration: none;
+    color: white;
+}
+
+.header-button {
+    color: white;
+    font-size: 20px;
+    padding: 8px 25px;
+    background-color: none;
+    text-decoration: none;
+}
+
+.header-button:hover {
+    color: grey;
+}
+
+#about-me-text {
+    font-size: 20px;
+    text-align: left;
+}
+
+#index-footer {
+    background-color: #28282B;
+    color: white;
+    padding: 10px;
+    text-align: center;
+}
+
+.alert {
+    opacity: 0;
+    font-size: 55px;
+    text-align: center;
+}
+
+#what-do-I-do-button{
+    margin-left: 1000px;
+    background-color: transparent;
+    border: none;
+
+}

@@ -1,0 +1,123 @@
+{% extends 'auctions/layout.html' %}
+
+{% block body %}
+    <div class="container p-5">
+        <div>
+
+            {% if message %}
+
+            <div class="alert alert-warning" role="alert">
+                <h1>{{ message }}</h1>
+            </div>
+
+            {% endif %}
+
+            <div>
+               <img class="img-fluid rounded mx-auto d-block border" src="{{ listing.image_url }}" alt="No Photo" height="700" width="500">
+            </div>
+            <ul class="list-group">
+                <li class="list-group-item"><p>Title : {{ listing.title }}</p></li>
+                <li class="list-group-item"><p>Seller : {{ listing.listing_user }}</p></li>
+                <li class="list-group-item"><p>Category : {{ listing.category }}</p></li>
+                <li class="list-group-item"><p>Starting Price : ${{ listing.starting_price }}</p></li>
+                <li class="list-group-item"><p>Current Bid : ${{ listing.current_price }}</p></li>
+                <li class="list-group-item"><p>Description : {{ listing.description }}</p></li>
+
+                {% if listing.active == 1 %}
+
+                    <li class="list-group-item"><p>Auction Live!</p></li>
+
+                {% else %}
+
+                    <li class="list-group-item"><p>Auction Closed!</p></li>
+
+                    {% if listing.winner == user %}
+
+                        <li class="list-group-item"><p>No Bids.</p></li>
+
+                    {% else %}
+
+                        <li class="list-group-item"><p>Winner : {{ listing.winner }}</p></li>
+
+                    {% endif %}
+
+                {% endif %}
+
+            </ul>
+            <div>
+                <div class="mt-5">
+
+                    {% if user == listing.listing_user %}
+
+                    {% else %}
+
+                        <form action='{{ listing.listing }}' method="post">
+                            {% csrf_token %}
+                            <input name="Bid" type="number" placeholder="Enter Bid">
+                            <input type="submit" class="btn btn-primary">
+                            <input hidden name="ID" value="{{ listing.listing }}">
+                        </form>
+
+                    {% endif %}
+
+                </div>
+                <form action="watchlist" method="post">
+                    <div>
+                        {% csrf_token %}
+                        <input hidden name="ID" value="{{ listing.listing }}">
+
+                        {% if watchlist %}
+
+                            <input name="Remove" class="btn btn-primary col mt-5 w-25" type="submit" value="Remove from watchlist">
+
+                        {% else %}
+
+                            <input name="Add" class="btn btn-primary col mt-5 w-25" type="submit" value="Add to watchlist">
+
+                        {% endif %}
+
+                    </div>
+
+                </form>
+
+                {% if user == listing.listing_user and listing.active == 1 %}
+
+                    <div class="float-right">
+                        <form action="mylistings" method="post">
+
+                            {% csrf_token %}
+
+                            <input hidden name="ID" value="{{ listing.listing }}">
+                            <input name="End" type="submit" class="btn btn-primary" value="End Auction">
+
+                        </form>
+                    </div>
+
+                {% endif %}
+
+            </div>
+        </div>
+
+    </div>
+
+    <h3>Comments : </h3>
+
+    {% for comment in comments %}
+        <div class="card">
+            <p><strong>{{ comment.user }} said :</strong>{{ comment.comment_text }}</p>
+        </div>
+
+
+    {% endfor %}
+
+    <h6>Submit a comment</h6>
+    <form action="{{ listing.listing }}" method="post">
+
+        {% csrf_token %}
+
+        <textarea name="comment" class="w-50" style="height:50vh"></textarea>
+        <input type="submit" class="btn btn-primary" value="Send">
+        <input hidden name="ID" value="{{ listing.listing }}">
+    </form>
+
+{% endblock %}

@@ -1,0 +1,9 @@
+HTML tags;
+<script> <meta> <link> <div> <h1> <nav> <br> <a> <strong> <p> <input> <table> <tr> <td>
+
+CSS properties:
+text-align, color, font-size, padding, background-color, text-decoration, width, position, opacity, border
+
+Description of Javascript and Bootstrap;
+I use Javascript here to make a basic simulation of a website coming to life and losing control of it's functions and controls.
+I used Boostrap to impliment the success and danger alert tabs that appear on the screen once called.
